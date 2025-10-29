@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nutrition - FitTrack</title>
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>FitTrack</h2>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="workouts.html">Workouts</a></li>
+        <li class="active"><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="progress.html">Progress</a></li>
+      
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <h1>Nutrition Overview</h1>
+      </header>
+
+      <section class="charts">
+        <div class="chart">
+          <h3>Daily Calorie Intake</h3>
+          <canvas id="calorieIntakeChart"></canvas>
+        </div>
+        <div class="chart">
+          <h3>Macronutrient Ratio</h3>
+          <canvas id="macroChart"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Line Chart: Daily Calorie Intake
+    const ctx1 = document.getElementById('calorieIntakeChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'line',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+          label: 'Calories',
+          data: [2200, 2100, 2500, 2000, 2300, 2600, 2400],
+          borderColor: '#2980b9',
+          backgroundColor: 'rgba(52,152,219,0.15)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: false } }
+      }
+    });
+
+    // Doughnut Chart: Macronutrient Ratio
+    const ctx2 = document.getElementById('macroChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'doughnut',
+      data: {
+        labels: ['Protein', 'Carbs', 'Fats'],
+        datasets: [{
+          data: [30, 50, 20],
+          backgroundColor: ['#27ae60', '#f39c12', '#e74c3c']
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: 'bottom' }
+        }
+      }
+    });
+  });
+  </script>
+</body>
+</html>

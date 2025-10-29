@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness Dashboard</title>
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+   <aside class="sidebar">
+  <h2>FitTrack</h2>
+  <ul>
+    <li class="active"><a href="index.html">Dashboard</a></li>
+    <li><a href="workouts.html">Workouts</a></li>
+    <li><a href="nutrition.html">Nutrition</a></li>
+    <li><a href="progress.html">Progress</a></li>
+   
+  </ul>
+</aside>
+
+    <!-- Main Dashboard -->
+    <main class="main-content">
+      <header class="header">
+        <h1>Dashboard</h1>
+        <input type="text" placeholder="Search..." />
+      </header>
+
+      <!-- Top Cards -->
+      <section class="cards">
+        <div class="card purple">
+          <h3>Active Users</h3>
+          <p>1,587</p>
+          <span>↑ 12% from last week</span>
+        </div>
+        <div class="card blue">
+          <h3>Total Revenue</h3>
+          <p>$46,782</p>
+          <span>↓ 4% from last week</span>
+        </div>
+        <div class="card green">
+          <h3>Avg Session</h3>
+          <p>45 min</p>
+          <span>↑ 5% from last week</span>
+        </div>
+        <div class="card pink">
+          <h3>Workouts Logged</h3>
+          <p>1,890</p>
+          <span>↑ 8% from last week</span>
+        </div>
+      </section>
+
+
+
+     <section class="charts">
+  <div class="chart">
+    <h3>Calories Burned</h3>
+    <canvas id="caloriesChart"></canvas>
+  </div>
+  <div class="chart">
+    <h3>Monthly Progress</h3>
+    <canvas id="progressChart"></canvas>
+  </div>
+</section>
+
+
+      <!-- Bottom Section -->
+      <section class="bottom">
+        <div class="inbox">
+          <h3>Recent Activities</h3>
+          <ul>
+            <li><strong>John</strong> completed “Leg Day” workout</li>
+            <li><strong>Anna</strong> reached new PR on squats</li>
+            <li><strong>Mike</strong> joined the gym</li>
+            <li><strong>Sophia</strong> logged 10K steps</li>
+          </ul>
+        </div>
+
+        <div class="quote">
+          <p>"Fitness is not about being better than someone else, it's about being better than you used to be."</p>
+          <span>- Unknown</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+// Calories Burned (Line Chart)
+const ctx1 = document.getElementById('caloriesChart').getContext('2d');
+new Chart(ctx1, {
+  type: 'line',
+  data: {
+    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+    datasets: [{
+      label: 'Calories Burned',
+      data: [500, 700, 650, 800, 750, 900, 1000],
+      fill: true,
+      borderColor: '#8e44ad',
+      tension: 0.3,
+      backgroundColor: 'rgba(142, 68, 173, 0.1)'
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+
+// Monthly Progress (Bar Chart)
+const ctx2 = document.getElementById('progressChart').getContext('2d');
+new Chart(ctx2, {
+  type: 'bar',
+  data: {
+    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+    datasets: [{
+      label: 'Workouts Completed',
+      data: [15, 20, 25, 30, 28, 35, 40],
+      backgroundColor: 'rgba(52, 152, 219, 0.6)',
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: false } },
+    scales: { y: { beginAtZero: true } }
+  }
+});
+
+
+</script>
+
+</body>
+</html>

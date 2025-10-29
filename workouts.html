@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workouts - FitTrack</title>
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>FitTrack</h2>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li class="active"><a href="workouts.html">Workouts</a></li>
+        <li><a href="nutrition.html">Nutrition</a></li>
+        <li><a href="progress.html">Progress</a></li>
+      
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <h1>Workout Analytics</h1>
+      </header>
+
+      <section class="charts">
+        <div class="chart">
+          <h3>Weekly Workout Frequency</h3>
+          <canvas id="workoutFreqChart"></canvas>
+        </div>
+        <div class="chart">
+          <h3>Average Strength Progress</h3>
+          <canvas id="strengthChart"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Bar Chart: Weekly Workout Frequency
+    const ctx1 = document.getElementById('workoutFreqChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+          label: 'Workouts',
+          data: [1, 2, 1, 2, 1, 1, 0],
+          backgroundColor: 'rgba(46, 204, 113, 0.7)',
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
+      }
+    });
+
+    // Line Chart: Strength Progress
+    const ctx2 = document.getElementById('strengthChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'line',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+        datasets: [{
+          label: 'Average Lift Weight (kg)',
+          data: [60, 68, 70, 75, 80, 82, 90],
+          borderColor: '#f39c12',
+          backgroundColor: 'rgba(243,156,18,0.1)',
+          tension: 0.4,
+          fill: true
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: false } }
+      }
+    });
+  });
+  </script>
+</body>
+</html>

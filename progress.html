@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Progress - FitTrack</title>
+  <link rel="stylesheet" href="assets/css/dashboard.css" />
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h2>FitTrack</h2>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="workouts.html">Workouts</a></li>
+        <li><a href="nutrition.html">Nutrition</a></li>
+        <li class="active"><a href="progress.html">Progress</a></li>
+       
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <h1>Progress Tracker</h1>
+      </header>
+
+      <section class="charts">
+        <div class="chart">
+          <h3>Weight Over Months</h3>
+          <canvas id="weightChart"></canvas>
+        </div>
+        <div class="chart">
+          <h3>Body Measurements</h3>
+          <canvas id="bodyChart"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Line Chart: Weight Progress
+    const ctx1 = document.getElementById('weightChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'line',
+      data: {
+        labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul'],
+        datasets: [{
+          label: 'Weight (kg)',
+          data: [92, 90, 88, 86, 84, 83, 82],
+          borderColor: '#8e44ad',
+          backgroundColor: 'rgba(142,68,173,0.15)',
+          fill: true,
+          tension: 0.4
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: false } }
+      }
+    });
+
+    // Radar Chart: Body Measurements Comparison
+    const ctx2 = document.getElementById('bodyChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'radar',
+      data: {
+        labels: ['Chest', 'Arms', 'Waist', 'Legs', 'Shoulders'],
+        datasets: [
+          {
+            label: 'January',
+            data: [90, 35, 82, 95, 50],
+            backgroundColor: 'rgba(231,76,60,0.2)',
+            borderColor: '#e74c3c'
+          },
+          {
+            label: 'July',
+            data: [96, 39, 78, 100, 55],
+            backgroundColor: 'rgba(46,204,113,0.2)',
+            borderColor: '#2ecc71'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: { r: { beginAtZero: true } },
+        plugins: { legend: { position: 'bottom' } }
+      }
+    });
+  });
+  </script>
+</body>
+</html>
