@@ -1,3 +1,5 @@
+
+
 /* Tablet menu drawer (up to 991px) */
 @media (max-width: 991px) {
   .hamburger { display: flex !important; }
@@ -4369,3 +4371,914 @@ body {
 /* login form*/
 
 
+
+
+/* =====================================
+   FOOTER – MOBILE RESPONSIVE FIX
+===================================== */
+@media (max-width: 768px) {
+
+  /* Prevent footer overflow */
+  .site-footer {
+    overflow-x: hidden;
+  }
+
+  /* Container fix */
+  .site-footer .container {
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Stack footer columns */
+  .footer-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .footer-col {
+    width: 100%;
+  }
+
+  /* Center text on mobile */
+  .footer-left,
+  .footer-right,
+  .footer-about {
+    text-align: center;
+  }
+
+  /* Social icons – wrap properly */
+  .footer-socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .footer-socials li {
+    flex: 0 0 auto;
+  }
+
+  /* SVG icon safety */
+  .footer-socials svg {
+    max-width: 24px;
+    height: auto;
+  }
+
+  /* Footer links */
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* Bottom text */
+  .footer-bottom p {
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 100%;
+  }
+
+  /* CTA heading safety */
+  .footer-cta h2 {
+    font-size: 26px;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+
+  /* Prevent long words from pushing layout */
+  .site-footer * {
+    max-width: 100%;
+  }
+}
+
+
+
+/* HERO BASE */
+.hero-slider {
+  background: #ffffff;
+  overflow: hidden;
+  position: relative;
+}
+
+/* SLIDE */
+.hero-slide {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 90px 8%;
+  min-height: 90vh;
+}
+
+.hero-slide.active {
+  display: flex;
+}
+
+/* CONTENT */
+.hero-content {
+  max-width: 520px;
+  animation: slideText 1s ease forwards;
+}
+
+.hero-content h1 {
+  font-size: 64px;
+  line-height: 1.1;
+  color: #29282d;
+  font-weight: 900;
+  letter-spacing: 2px;
+
+  /* 3D TEXT EFFECT */
+  text-shadow:
+    2px 2px 0 #e5e5e5,
+    4px 4px 0 #d4d4d4;
+}
+
+/* BUTTON */
+.hero-btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 28px;
+  background: #ff4d30;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.hero-btn:hover {
+  transform: translateX(6px);
+}
+
+/* IMAGE */
+.hero-image img {
+  max-width: 520px;
+  width: 100%;
+  animation: slideImage 1s ease forwards;
+}
+
+/* ANIMATIONS */
+@keyframes slideText {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideImage {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-slide {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .hero-image img {
+    max-width: 360px;
+    margin-top: 40px;
+  }
+}
+
+
+
+
+.services-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+}
+
+/* CARD */
+.service-card {
+  position: relative;
+  overflow: hidden;
+  height: 420px;
+}
+
+/* IMAGE */
+.service-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+/* BLACK CARPET */
+.service-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CONTENT */
+.service-content {
+  text-align: center;
+  color: #ffffff;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease 0.2s;
+}
+
+.service-content h3 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin: 15px 0;
+}
+
+.service-content p {
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 260px;
+  margin: 0 auto 18px;
+}
+
+.service-icon {
+  font-size: 42px;
+}
+
+.service-link {
+  color: #ff4d30;
+  font-weight: 600;
+}
+
+/* HOVER EFFECT */
+.service-card:hover img {
+  transform: scale(1.1);
+}
+
+.service-card:hover .service-overlay {
+  transform: translateX(0);
+}
+
+.service-card:hover .service-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .services-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    height: 360px;
+  }
+}
+
+
+
+.service-overlay {
+  transform: translateY(100%);
+}
+
+.service-card:hover .service-overlay {
+  transform: translateY(0);
+}
+
+
+
+/* Default text color (before hover) */
+.service-content h3,
+.service-content p {
+  color: #ffffff;
+}
+
+/* Optional: if you want button also white on hover */
+.service-card:hover .service-link {
+  color: #ffffff;
+}
+
+
+
+/* ===============================
+   MOBILE RESPONSIVE FIX
+================================ */
+
+@media (max-width: 992px) {
+  .services-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    height: 300px;
+  }
+
+  .service-content h3 {
+    font-size: 18px;
+  }
+
+  .service-content p {
+    font-size: 14px;
+  }
+}
+
+/* ===============================
+   TOUCH DEVICE SUPPORT
+================================ */
+
+/* show overlay on tap / focus */
+.service-card:active .service-overlay,
+.service-card:focus-within .service-overlay {
+  transform: translateX(0);
+}
+
+.service-card:active .service-content,
+.service-card:focus-within .service-content {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+
+
+
+
+/* ===============================
+   SECTION 1
+================================ */
+.prowess-split {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding: 100px 8%;
+  background: #ffffff;
+}
+
+.prowess-image {
+  position: relative;
+  flex: 1;
+}
+
+.prowess-image img {
+  width: 100%;
+  display: block;
+}
+
+.play-btn {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 70px;
+  height: 70px;
+  background: #ffffff;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.prowess-content {
+  flex: 1;
+  max-width: 520px;
+}
+
+.section-num {
+  font-size: 80px;
+  font-weight: 900;
+  color: #e5e5e5;
+}
+
+.prowess-content h2 {
+  font-size: 40px;
+  line-height: 1.2;
+  margin: 10px 0 20px;
+  color: #29282d;
+}
+
+.prowess-content p {
+  color: #7a7a7a;
+  line-height: 1.7;
+}
+
+.primary-btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 26px;
+  background: #ff4d30;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ===============================
+   SECTION 2
+================================ */
+.prowess-offer {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding: 100px 8%;
+  background: #ffffff;
+}
+
+.offer-text {
+  flex: 1;
+}
+
+.offer-images {
+  flex: 1;
+  position: relative;
+}
+
+.offer-images img:first-child {
+  width: 70%;
+}
+
+.offer-images img:last-child {
+  width: 55%;
+  position: absolute;
+  right: 0;
+  bottom: -60px;
+}
+
+/* ===============================
+   ANIMATIONS
+================================ */
+.animate-left,
+.animate-right,
+.animate-fade {
+  opacity: 0;
+  transition: all 0.9s ease;
+}
+
+.animate-left {
+  transform: translateX(-60px);
+}
+
+.animate-right {
+  transform: translateX(60px);
+}
+
+.animate-fade {
+  transform: translateY(30px);
+}
+
+.animate-show .animate-left,
+.animate-show .animate-right,
+.animate-show .animate-fade {
+  opacity: 1;
+  transform: translate(0);
+}
+
+/* ===============================
+   MOBILE
+================================ */
+@media (max-width: 900px) {
+  .prowess-split,
+  .prowess-offer {
+    flex-direction: column;
+    gap: 40px;
+    padding: 60px 6%;
+  }
+
+  .section-num {
+    font-size: 60px;
+  }
+
+  .prowess-content h2,
+  .offer-text h2 {
+    font-size: 30px;
+  }
+
+  .offer-images img:last-child {
+    position: static;
+    width: 100%;
+    margin-top: 20px;
+  }
+}
+
+
+
+
+.stackly-goals {
+  padding: 100px 8%;
+  background: #ffffff;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.stackly-goals-header h2 {
+  font-size: 36px;
+  color: #29282d;
+  margin-bottom: 16px;
+}
+
+.stackly-goals-header p {
+  max-width: 760px;
+  margin: 0 auto 60px;
+  color: #777;
+  line-height: 1.7;
+}
+
+.stackly-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.goal-card h4 {
+  margin: 16px 0 10px;
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+.goal-card p {
+  font-size: 14px;
+  color: #777;
+  line-height: 1.6;
+}
+
+.goal-icon {
+  font-size: 36px;
+}
+
+
+
+/* =====================================================
+   STACKLY – SET HIGH FITNESS GOALS
+===================================================== */
+.stackly-goals {
+  padding: 100px 8%;
+  background: #ffffff;
+  text-align: center;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.stackly-goals-header h2 {
+  font-size: 36px;
+  color: #29282d;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.stackly-goals-header p {
+  max-width: 760px;
+  margin: 0 auto 60px;
+  color: #777;
+  line-height: 1.7;
+}
+
+.stackly-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.goal-card {
+  max-width: 100%;
+}
+
+.goal-icon {
+  font-size: 36px;
+}
+
+.goal-card h4 {
+  margin: 16px 0 10px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  color: #29282d;
+}
+
+.goal-card p {
+  font-size: 14px;
+  color: #777;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   STACKLY – TRAINING PROGRAMS
+===================================================== */
+.stackly-training {
+  padding: 100px 0;
+  background: #ffffff;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.stackly-training-header {
+  text-align: center;
+  margin-bottom: 60px;
+  padding: 0 8%;
+}
+
+.stackly-training-header h2 {
+  font-size: 34px;
+  color: #29282d;
+  margin-bottom: 12px;
+}
+
+.stackly-training-header p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.stackly-training-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+}
+
+.train-card {
+  padding: 50px;
+  min-height: 320px;
+  color: #ffffff;
+  max-width: 100%;
+}
+
+.train-card.dark {
+  background: #1f1f1f;
+}
+
+.train-card.red {
+  background: #f54b3e;
+}
+
+.train-card.image {
+  padding: 0;
+}
+
+.train-card.image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.train-card h5 {
+  font-size: 12px;
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+.train-card h3 {
+  font-size: 26px;
+  margin: 12px 0;
+}
+
+.train-card p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.train-card span {
+  display: inline-block;
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE (NO LEFT–RIGHT MOVE)
+===================================================== */
+@media (max-width: 900px) {
+
+  /* COMMON SAFETY */
+  .stackly-goals,
+  .stackly-training {
+    padding-left: 16px;
+    padding-right: 16px;
+    overflow-x: hidden;
+  }
+
+  /* GOALS SECTION */
+  .stackly-goals-header h2 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .stackly-goals-header p {
+    font-size: 15px;
+    margin-bottom: 40px;
+  }
+
+  .stackly-goals-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  /* TRAINING SECTION */
+  .stackly-training-header {
+    padding: 0;
+  }
+
+  .stackly-training-header h2 {
+    font-size: 28px;
+  }
+
+  .stackly-training-header p {
+    font-size: 15px;
+  }
+
+  .stackly-training-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .train-card {
+    padding: 28px;
+    min-height: auto;
+  }
+
+  .train-card h3 {
+    font-size: 22px;
+  }
+
+  .train-card.image img {
+    height: auto;
+  }
+
+  /* TEXT SAFETY */
+  .stackly-goals *,
+  .stackly-training * {
+    max-width: 100%;
+    word-break: break-word;
+  }
+}
+
+/* =====================================================
+   EXTRA SMALL DEVICES
+===================================================== */
+@media (max-width: 480px) {
+
+  .stackly-goals-header h2,
+  .stackly-training-header h2 {
+    font-size: 24px;
+  }
+
+  .goal-icon {
+    font-size: 32px;
+  }
+
+  .train-card {
+    padding: 22px;
+  }
+}
+
+
+
+.stackly-training {
+  padding: 100px 0;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+.stackly-training-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.stackly-training-header h2 {
+  font-size: 34px;
+  margin-bottom: 12px;
+  color: #29282d;
+}
+
+.stackly-training-header p {
+  color: #777;
+  line-height: 1.6;
+}
+
+.stackly-training-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.train-card {
+  padding: 50px;
+  min-height: 320px;
+  color: #ffffff;
+}
+
+.train-card.dark {
+  background: #1f1f1f;
+}
+
+.train-card.red {
+  background: #f54b3e;
+}
+
+.train-card.image {
+  padding: 0;
+}
+
+.train-card.image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.train-card h5 {
+  font-size: 12px;
+  letter-spacing: 1px;
+  opacity: 0.85;
+}
+
+.train-card h3 {
+  font-size: 26px;
+  margin: 12px 0;
+}
+
+.train-card p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.train-card span {
+  display: inline-block;
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+
+
+/* =====================================
+   STACKLY TRAINING – MOBILE RESPONSIVE
+===================================== */
+@media (max-width: 900px) {
+
+  /* Section safety */
+  .stackly-training {
+    padding-left: 16px;
+    padding-right: 16px;
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  /* Header */
+  .stackly-training-header h2 {
+    font-size: 28px;
+    line-height: 1.2;
+  }
+
+  .stackly-training-header p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Grid → single column */
+  .stackly-training-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  /* Cards */
+  .train-card {
+    padding: 28px;
+    min-height: auto;
+    width: 100%;
+  }
+
+  .train-card h3 {
+    font-size: 22px;
+  }
+
+  .train-card p {
+    font-size: 14px;
+  }
+
+  /* Images */
+  .train-card.image {
+    padding: 0;
+  }
+
+  .train-card.image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* Prevent text overflow */
+  .stackly-training * {
+    max-width: 100%;
+    word-break: break-word;
+  }
+}

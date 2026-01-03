@@ -73,31 +73,266 @@
 </header>
 
 
-  <main>
-    <section class="hero hero-static hero-overlay" style="padding:0;">
-        <div class="media media-full">
-          <video src="assets/videos/intro.mp4.mp4" autoplay loop muted playsinline></video>
-      </div>
-      <div class="overlay">
-        <div class="scrim"></div>
-        <div class="container">
-          <h1 class="title-display">
-            <span class="line">PUSH HARD</span>
-            <span class="line"><span class="highlight-block">PERFORM STRONG</span></span>
-          </h1>
-          <p>Stackly makes fitness simple — expert training, proven results.</p>
-          <div class="cta-group">
-            <a class="btn neon" href="404page.html">Join Now</a>
-            <a class="btn outline-dark" href="services.html">Explore More</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
+ 
     
+<section class="hero-slider">
+  <div class="hero-slide active">
+    <div class="hero-content">
+      <h1>TRACK YOUR<br>PROGRESS</h1>
+      <a href="404page.html" class="hero-btn">READ MORE →</a>
+    </div>
+    <div class="hero-image">
+      <img src="assets/images/gym1-removebg-preview.webp" alt="Fitness 1">
+    </div>
+  </div>
 
-    
+  <div class="hero-slide">
+    <div class="hero-content">
+      <h1>CHALLENGE<br>YOUR LIMITS</h1>
+      <a href="404page.html" class="hero-btn">READ MORE →</a>
+    </div>
+    <div class="hero-image">
+      <img src="assets/images/gym2-removebg-preview.webp" alt="Fitness 2">
+    </div>
+  </div>
+
+  <div class="hero-slide">
+    <div class="hero-content">
+      <h1>GET STRONG<br>TODAY</h1>
+      <a href="404page.html" class="hero-btn">READ MORE →</a>
+    </div>
+    <div class="hero-image">
+      <img src="assets/images/gym3-removebg-preview.webp" alt="Fitness 3">
+    </div>
+  </div>
+</section>
+
+
+<script>
+let slides = document.querySelectorAll('.hero-slide');
+let index = 0;
+
+function changeSlide() {
+  slides.forEach(slide => slide.classList.remove('active'));
+  slides[index].classList.add('active');
+  index = (index + 1) % slides.length;
+}
+
+setInterval(changeSlide, 2000);
+</script>
+
+
+
+
+<section class="services-strip">
+  <div class="service-card">
+    <img src="assets/images/service8.jpg" alt="Group Fitness">
+    <div class="service-overlay">
+      <div class="service-content">
+        <div class="service-icon">👥</div>
+        <h3>GROUP FITNESS</h3>
+        <p>Improve your body strength. Join our group trainings.</p>
+        <span class="service-link">READ MORE →</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <img src="assets/images/services3.jpg" alt="Personal Trainer">
+    <div class="service-overlay">
+      <div class="service-content">
+        <div class="service-icon">🏋️</div>
+        <h3>PERSONAL TRAINER</h3>
+        <p>Our personal trainers help you reach your goals.</p>
+        <span class="service-link">READ MORE →</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <img src="assets/images/services5.jpg" alt="Cardio Program">
+    <div class="service-overlay">
+      <div class="service-content">
+        <div class="service-icon">❤️</div>
+        <h3>CARDIO PROGRAM</h3>
+        <p>Build stamina and burn fat with expert guidance.</p>
+        <span class="service-link">READ MORE →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- SECTION 1 -->
+  <section class="prowess-split animate-section">
+    <div class="prowess-image animate-left">
+      <img src="assets/images/services1 .jpg" alt="Run Program">
+      
+    </div>
+
+    <div class="prowess-content animate-right">
+      <span class="section-num animate-fade">01</span>
+      <h2>RUN AN EXTRA<br>MILE EASILY</h2>
+      <p>
+        Prepare for your first half-marathon or run another one easily with our
+        personalized running programs.
+      </p>
+      <a href="404page.html" class="primary-btn">READ MORE →</a>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="prowess-offer animate-section">
+    <div class="offer-text animate-left">
+      <span class="section-num animate-fade">02</span>
+      <h2>WHAT WE HAVE<br>TO OFFER</h2>
+      <p>
+        Enjoy our progressive programs with world class fitness equipment and
+        professional trainers.
+      </p>
+      <a href="404page.html" class="primary-btn">READ MORE →</a>
+    </div>
+
+    <div class="offer-images animate-right">
+      <img src="assets/images/sports3.webp" alt="">
+      <img src="assets/images/gymgirl.webp" alt="">
+    </div>
+  </section>
+
+
+<script>
+  const sections = document.querySelectorAll('.animate-section');
+
+function revealOnScroll() {
+  sections.forEach(section => {
+    const top = section.getBoundingClientRect().top;
+    const trigger = window.innerHeight * 0.8;
+
+    if (top < trigger) {
+      section.classList.add('animate-show');
+    }
+  });
+}
+
+window.addEventListener('scroll', revealOnScroll);
+window.addEventListener('load', revealOnScroll);
+</script>
+
+
+
+<section class="stackly-goals">
+  <div class="stackly-goals-header">
+    <h2>SET HIGH FITNESS GOALS</h2>
+    <p>
+      At Stackly, fitness is a lifestyle. Once you commit to training, our experts
+      build a results-driven program that combines smart workouts, proper recovery,
+      and consistent progress.
+    </p>
+  </div>
+
+  <div class="stackly-goals-grid">
+    <div class="goal-card">
+      <span class="goal-icon">🏋️</span>
+      <h4>QUALITY EQUIPMENT</h4>
+      <p>
+        Train using modern, professional-grade equipment designed for safety,
+        performance, and long-term strength.
+      </p>
+    </div>
+
+    <div class="goal-card">
+      <span class="goal-icon">🥗</span>
+      <h4>HEALTHY NUTRITION PLAN</h4>
+      <p>
+        Personalized nutrition guidance that fuels your workouts, improves recovery,
+        and supports your fitness goals.
+      </p>
+    </div>
+
+    <div class="goal-card">
+      <span class="goal-icon">🚿</span>
+      <h4>SHOWER & RECOVERY</h4>
+      <p>
+        Clean recovery zones and shower facilities so you can refresh, recover,
+        and stay consistent.
+      </p>
+    </div>
+
+    <div class="goal-card">
+      <span class="goal-icon">❤️</span>
+      <h4>TRAINING MADE FOR YOU</h4>
+      <p>
+        Custom training plans built around your fitness level, body type,
+        and personal objectives.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="stackly-training">
+  <div class="stackly-training-header">
+    <h2>TRAINING PROGRAMS</h2>
+    <p>
+      Stackly offers focused fitness programs designed to build strength,
+      endurance, balance, and confidence — no matter your starting point.
+    </p>
+  </div>
+
+  <div class="stackly-training-grid">
+    <div class="train-card dark">
+      <h5>BODY SHAPE</h5>
+      <h3>CROSSFIT</h3>
+      <p>
+        High-intensity functional training that builds power, stamina,
+        and full-body strength.
+      </p>
+      <span>READ MORE →</span>
+    </div>
+
+    <div class="train-card image">
+      <img src="assets/images/sports2.webp" alt="Crossfit Training">
+    </div>
+
+    <div class="train-card red">
+      <h5>RELAX PROGRAM</h5>
+      <h3>BODY BALANCE</h3>
+      <p>
+        Improve flexibility, posture, and focus with controlled movements
+        and guided breathing sessions.
+      </p>
+      <span>READ MORE →</span>
+    </div>
+
+    <div class="train-card image">
+      <img src="assets/images/sports.webp" alt="Body Balance">
+    </div>
+
+    <div class="train-card red">
+      <h5>CARDIO WORKFLOW</h5>
+      <h3>CARDIO</h3>
+      <p>
+        Burn calories, increase endurance, and strengthen your heart
+        with structured cardio routines.
+      </p>
+      <span>READ MORE →</span>
+    </div>
+
+    <div class="train-card dark">
+      <h5>POWER PRO</h5>
+      <h3>BOX</h3>
+      <p>
+        Boxing-inspired workouts designed to improve agility,
+        coordination, and explosive strength.
+      </p>
+      <span>READ MORE →</span>
+    </div>
+  </div>
+</section>
+
 
   <footer class="site-footer">
     <div class="container">
